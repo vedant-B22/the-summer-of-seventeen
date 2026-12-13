@@ -1,26 +1,224 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Golden-Hour Scrapbook Brand Palette */
+  --color-bg-deep: #120D09;
+  --color-bg-surface: #1A130E;
+  --color-amber: #E8A24A;
+  --color-gold: #F0D2A0;
+  --color-cream: #F3DFC0;
+  --color-ink: #120D09;
+  --color-morning: #BFD9E8;
+  --color-navy: #0B1424;
+
+  /* Semantic Theme Tokens (Golden Hour Dark Scrapbook default) */
+  --bg-primary: #120D09;
+  --bg-secondary: #1A130E;
+  --bg-surface: rgba(26, 19, 14, 0.88);
+  --bg-dark: #0C0805;
+  --text-primary: #F3DFC0;
+  --text-heading: #F0D2A0;
+  --text-secondary: rgba(243, 223, 192, 0.82);
+  --text-muted: rgba(240, 210, 160, 0.62);
+  --accent-primary: #E8A24A;
+  --accent-glow: #F0D2A0;
+  --border-subtle: rgba(240, 210, 160, 0.25);
+  --glass-bg: rgba(18, 13, 9, 0.82);
+  --glass-border: rgba(240, 210, 160, 0.25);
+}
+
+[data-theme="3am"] {
+  --bg-primary: #0B1424;
+  --bg-secondary: #101D33;
+  --bg-surface: rgba(16, 29, 51, 0.84);
+  --bg-dark: #060B14;
+  --text-primary: #F3DFC0;
+  --text-heading: #F0D2A0;
+  --text-secondary: rgba(191, 217, 232, 0.86);
+  --text-muted: rgba(191, 217, 232, 0.62);
+  --accent-primary: #E8A24A;
+  --accent-glow: #BFD9E8;
+  --border-subtle: rgba(191, 217, 232, 0.22);
+  --glass-bg: rgba(11, 20, 36, 0.84);
+  --glass-border: rgba(191, 217, 232, 0.25);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-amber: var(--color-amber);
+  --color-gold: var(--color-gold);
+  --color-cream: var(--color-cream);
+  --color-ink: var(--color-ink);
+  --color-morning: var(--color-morning);
+  --color-navy: var(--color-navy);
+
+  --font-script: var(--font-sacramento), "Brush Script MT", cursive;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-crimson), Georgia, serif;
+  --font-handwritten: var(--font-handwritten), cursive;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.6s ease, color 0.6s ease;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-serif);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom cursor hiding on desktop fine-pointer devices */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+/* Subtle animated film grain overlay across dark areas */
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1.5%, 1.5%); }
+  50% { transform: translate(1.5%, -1.5%); }
+  75% { transform: translate(-1%, -1%); }
+}
+
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  animation: grainShift 0.6s steps(4) infinite;
+}
+
+/* Cream-to-amber vertical gradient fill for SEVENTEEN title */
+.hero-title-gradient {
+  background: linear-gradient(180deg, #FBF2E2 0%, #F0D2A0 48%, #D98A2B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gold gradient shimmer text for accent headings */
+@keyframes goldShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #F0D2A0 0%,
+    #E8A24A 30%,
+    #FFF4D9 50%,
+    #E8A24A 70%,
+    #F0D2A0 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s linear infinite;
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+/* Vinyl spin */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-vinyl {
+  animation: spinSlow 14s linear infinite;
+}
+
+/* Paper airplane floating along dashed path */
+@keyframes planeDrift {
+  0%, 100% { transform: translate(0px, 0px) rotate(-8deg); }
+  50% { transform: translate(7px, -7px) rotate(-2deg); }
+}
+
+.animate-plane {
+  animation: planeDrift 4.5s ease-in-out infinite;
+}
+
+/* Soft sun-glow pulse near the hero door */
+@keyframes sunPulse {
+  0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.72; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.animate-sun-pulse {
+  animation: sunPulse 5.5s ease-in-out infinite;
+}
+
+/* SVG stroke draw-in utility */
+@keyframes drawStroke {
+  from { stroke-dashoffset: 320; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-draw-stroke {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: drawStroke 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* View Transitions circular reveal for Golden Hour / 3 a.m. toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Focus visibility for Accessibility 95+ */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .gold-shimmer-text,
+  .animate-marquee,
+  .animate-vinyl,
+  .animate-plane,
+  .animate-sun-pulse,
+  .animate-draw-stroke {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
 }
