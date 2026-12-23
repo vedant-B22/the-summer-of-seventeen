@@ -43,29 +43,24 @@ export function VeerPlaylist() {
         {/* Spinning Vinyl */}
         <div className="relative flex flex-col items-center justify-center">
           <div
-            className={`relative flex h-64 w-64 sm:h-72 sm:w-72 items-center justify-center rounded-full bg-[#120C07] shadow-[0_24px_60px_rgba(0,0,0,0.55)] ${
-              playing && !reducedMotion ? "animate-vinyl" : ""
-            }`}
+            style={{
+              animationPlayState:
+                playing && !reducedMotion ? "running" : "paused",
+            }}
+            className="animate-vinyl relative flex h-64 w-64 items-center justify-center rounded-full drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)] sm:h-80 sm:w-80"
           >
-            {/* Vinyl grooves */}
-            <div className="absolute inset-3 rounded-full border border-[#F5EBDD]/10" />
-            <div className="absolute inset-8 rounded-full border border-[#F5EBDD]/10" />
-            <div className="absolute inset-14 rounded-full border border-[#F5EBDD]/10" />
-            <div className="absolute inset-20 rounded-full border border-[#F5EBDD]/10" />
+            <Image
+              src="/assets/vinyl-disc.png"
+              alt="The Summer of Seventeen by Vedant Baviskar vinyl picture disc"
+              fill
+              sizes="(min-width: 640px) 320px, 256px"
+              className="select-none rounded-full object-contain ring-1 ring-[#F2B134]/25"
+            />
 
-            {/* Center Cover Art Label */}
-            <div className="relative h-24 w-24 overflow-hidden rounded-full border-2 border-[#F2B134]">
-              <Image
-                src="/cover-front.jpg"
-                alt="The Summer of Seventeen vinyl center label"
-                fill
-                sizes="96px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="h-3.5 w-3.5 rounded-full bg-[#120C07] ring-2 ring-[#F5EBDD]/60" />
-              </div>
-            </div>
+            {/* Subtle vinyl grooves */}
+            <div className="pointer-events-none absolute inset-3 rounded-full border border-[#F5EBDD]/[0.07]" />
+            <div className="pointer-events-none absolute inset-9 rounded-full border border-[#F5EBDD]/[0.06]" />
+            <div className="pointer-events-none absolute inset-16 rounded-full border border-[#F5EBDD]/[0.05]" />
           </div>
 
           <button
