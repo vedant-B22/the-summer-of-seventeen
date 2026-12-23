@@ -83,6 +83,9 @@ export const metadata: Metadata = {
     description: "Some summers change everything.",
     images: [BOOK_FACTS.coverImageUrl],
   },
+  verification: {
+    google: "U694B0YDK8nyyLc6jDKrOFhlrLWIn6OdgDfZMxwO_Xc",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
