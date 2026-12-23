@@ -218,7 +218,7 @@ export function FinalDoorCTA() {
           <div className="flex items-center gap-2.5 text-[#F0D2A0]">
             <BookOpen className="h-4 w-4 text-[#F2B134]" />
             <span className="font-serif text-sm tracking-wide">
-              The Summer of &apos;17
+              The Summer of Seventeen
             </span>
           </div>
 

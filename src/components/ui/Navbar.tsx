@@ -75,16 +75,16 @@ export function Navbar() {
             className="group relative flex shrink-0 flex-col items-start whitespace-nowrap"
           >
             <span className="font-script text-2xl sm:text-[1.75rem] leading-none text-[#F0D2A0] transition-colors group-hover:text-[#F3DFC0]">
-              The Summer of &apos;17
+              The Summer of Seventeen
             </span>
             <svg
-              viewBox="0 0 180 10"
+              viewBox="0 0 210 10"
               fill="none"
               aria-hidden="true"
-              className="mt-0.5 h-2 w-36 text-[#E8A24A]/80"
+              className="mt-0.5 h-2 w-44 text-[#E8A24A]/80"
             >
               <path
-                d="M2 7 C52 2, 128 2, 178 6"
+                d="M2 7 C62 2, 148 2, 208 6"
                 stroke="currentColor"
                 strokeWidth="1.4"
                 strokeLinecap="round"

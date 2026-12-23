@@ -19,6 +19,7 @@ import { HandbookStack } from "@/components/sections/HandbookStack";
 import { NotebookPrompt } from "@/components/sections/NotebookPrompt";
 import { SampleReader } from "@/components/sections/SampleReader";
 import { Paperback3D } from "@/components/sections/Paperback3D";
+import { VeerPlaylist } from "@/components/sections/VeerPlaylist";
 import { AboutAuthor } from "@/components/sections/AboutAuthor";
 import { FinalDoorCTA } from "@/components/sections/FinalDoorCTA";
 
@@ -47,7 +48,8 @@ export default function HomePage() {
         <NotebookPrompt />
         <SampleReader />
         <Paperback3D />
-        {/* ReaderReviews and VeerPlaylist remain in codebase and will render once real reviews & Spotify link are supplied */}
+        <VeerPlaylist />
+        {/* ReaderReviews remains in codebase and will render once real reviews are supplied */}
         <AboutAuthor />
       </main>
 

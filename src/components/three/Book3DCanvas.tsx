@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { Suspense, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, useTexture } from "@react-three/drei";
 import * as THREE from "three";
@@ -43,7 +43,6 @@ function BookMesh({
     );
   });
 
-  // Paperback dimensions (roughly 6 x 9.3 x 0.65 ratio)
   const w = 2.1;
   const h = 3.26;
   const d = 0.26;
@@ -52,7 +51,6 @@ function BookMesh({
     <group ref={groupRef} position={[0, 0.1, 0]}>
       <mesh castShadow receiveShadow>
         <boxGeometry args={[w, h, d]} />
-        {/* 0: right (page edges), 1: left (spine), 2: top, 3: bottom, 4: front, 5: back */}
         <meshStandardMaterial attach="material-0" color="#F3E6CE" roughness={0.85} />
         <meshStandardMaterial attach="material-1" map={spineTex} roughness={0.55} />
         <meshStandardMaterial attach="material-2" color="#EFE0C2" roughness={0.85} />
@@ -75,6 +73,7 @@ export default function Book3DCanvas({
     <Canvas
       shadows
       dpr={[1, 2]}
+      gl={{ alpha: true, antialias: true }}
       camera={{ position: [0, 0, 5.4], fov: 38 }}
       className="h-full w-full"
     >
@@ -85,7 +84,6 @@ export default function Book3DCanvas({
         color="#FFF4D9"
         castShadow
       />
-      {/* Golden rim light */}
       <spotLight
         position={[-4, 2, -3]}
         intensity={2.4}
@@ -93,15 +91,17 @@ export default function Book3DCanvas({
         angle={0.6}
         penumbra={0.8}
       />
-      <BookMesh mouseRef={mouseRef} scrollProgressRef={scrollProgressRef} />
-      <ContactShadows
-        position={[0, -1.85, 0]}
-        opacity={0.42}
-        scale={7}
-        blur={2.4}
-        far={3}
-        color="#1A1008"
-      />
+      <Suspense fallback={null}>
+        <BookMesh mouseRef={mouseRef} scrollProgressRef={scrollProgressRef} />
+        <ContactShadows
+          position={[0, -1.85, 0]}
+          opacity={0.42}
+          scale={7}
+          blur={2.4}
+          far={3}
+          color="#1A1008"
+        />
+      </Suspense>
     </Canvas>
   );
 }

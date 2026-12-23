@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { Component, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -8,13 +8,38 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useSite } from "@/components/providers/SiteContext";
 import { BOOK_FACTS } from "@/lib/bookData";
 
+class WebGLErrorBoundary extends Component<
+  { fallback: React.ReactNode; children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { fallback: React.ReactNode; children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) return this.props.fallback;
+    return this.props.children;
+  }
+}
+
 const Book3DCanvas = dynamic(
   () => import("@/components/three/Book3DCanvas"),
   {
     ssr: false,
     loading: () => (
       <div className="flex h-full w-full items-center justify-center">
-        <div className="h-72 w-48 animate-pulse rounded-md bg-[#E8A33D]/20" />
+        <div className="relative h-[300px] w-[194px] overflow-hidden rounded-r-md shadow-2xl">
+          <Image
+            src="/cover-front.jpg"
+            alt="The Summer of Seventeen Paperback Front Cover"
+            fill
+            sizes="200px"
+            className="object-cover"
+          />
+        </div>
       </div>
     ),
   }
@@ -28,12 +53,16 @@ export function Paperback3D() {
   const [useFallback, setUseFallback] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (reducedMotion || window.innerWidth < 768) {
       setUseFallback(true);
       return;
     }
-    // Fallback to CSS 3D tilt on narrow / low-power mobile screens
-    if (window.innerWidth < 768) {
+    try {
+      const testCanvas = document.createElement("canvas");
+      const gl =
+        testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
+      if (!gl) setUseFallback(true);
+    } catch {
       setUseFallback(true);
     }
   }, [reducedMotion]);
@@ -59,6 +88,20 @@ export function Paperback3D() {
     };
   };
 
+  const fallbackCard = (
+    <div className="group [perspective:1000px]">
+      <div className="relative h-[320px] w-[206px] overflow-hidden rounded-r-md shadow-2xl transition-transform duration-500 group-hover:[transform:rotateY(-18deg)_rotateX(4deg)]">
+        <Image
+          src="/cover-front.jpg"
+          alt="The Summer of Seventeen Paperback Front Cover"
+          fill
+          sizes="220px"
+          className="object-cover"
+        />
+      </div>
+    </div>
+  );
+
   return (
     <section
       id="paperback"
@@ -76,22 +119,14 @@ export function Paperback3D() {
           className="relative flex h-[430px] w-full items-center justify-center rounded-3xl border border-[var(--border-subtle)] bg-gradient-to-b from-[#E8A33D]/10 to-transparent"
         >
           {useFallback ? (
-            <div className="group [perspective:1000px]">
-              <div className="relative h-[320px] w-[206px] overflow-hidden rounded-r-md shadow-2xl transition-transform duration-500 group-hover:[transform:rotateY(-18deg)_rotateX(4deg)]">
-                <Image
-                  src="/cover-front.jpg"
-                  alt="The Summer of Seventeen Paperback Front Cover"
-                  fill
-                  sizes="220px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+            fallbackCard
           ) : (
-            <Book3DCanvas
-              mouseRef={mouseRef}
-              scrollProgressRef={scrollProgressRef}
-            />
+            <WebGLErrorBoundary fallback={fallbackCard}>
+              <Book3DCanvas
+                mouseRef={mouseRef}
+                scrollProgressRef={scrollProgressRef}
+              />
+            </WebGLErrorBoundary>
           )}
         </div>
 
