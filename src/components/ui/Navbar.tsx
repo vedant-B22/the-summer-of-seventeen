@@ -8,16 +8,22 @@ import { useSite } from "@/components/providers/SiteContext";
 const NAV_LINKS = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about-showcase" },
-  { label: "The Book", href: "#story" },
+  { label: "The Book", href: "#blueprint" },
+  { label: "Cast", href: "#characters" },
+  { label: "Sample", href: "#sample" },
   { label: "Author", href: "#author" },
-  { label: "Gallery", href: "#characters" },
-  { label: "Reviews", href: "#reviews" },
   { label: "Contact", href: "#step-through" },
 ];
 
 export function Navbar() {
-  const { theme, toggleTheme, soundEnabled, toggleSound, setCursorMode } =
-    useSite();
+  const {
+    theme,
+    toggleTheme,
+    soundEnabled,
+    toggleSound,
+    setCursorMode,
+    openBuySheet,
+  } = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState("#hero");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -154,17 +160,16 @@ export function Navbar() {
               )}
             </button>
 
-            <a
-              href="https://www.amazon.in/dp/B0HKG3VVRN"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => openBuySheet("navbar")}
               onMouseEnter={() => setCursorMode("pointer")}
               onMouseLeave={() => setCursorMode("default")}
-              className="group hidden sm:inline-flex items-center gap-2 rounded-full border border-[rgba(240,210,160,0.42)] bg-[#1A130E]/60 px-5 py-2 font-serif text-sm tracking-wide text-[#F3DFC0] transition-all duration-300 hover:border-[#E8A24A] hover:shadow-[0_0_20px_rgba(232,162,74,0.3)]"
+              className="group hidden sm:inline-flex items-center gap-2 rounded-full border border-[rgba(240,210,160,0.42)] bg-[#1A130E]/60 px-5 py-2 font-serif text-sm tracking-wide text-[#F3DFC0] transition-all duration-300 hover:border-[#F2B134] hover:shadow-[0_0_20px_rgba(242,177,52,0.3)]"
             >
-              <span>Pre-Order Now</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#E8A24A] transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+              <span>Order now</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#F2B134] transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
 
             {/* Mobile Hamburger */}
             <button
@@ -232,17 +237,19 @@ export function Navbar() {
                 </button>
               </div>
 
-              <motion.a
-                href="https://www.amazon.in/dp/B0HKG3VVRN"
-                target="_blank"
-                rel="noopener noreferrer"
+              <motion.button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openBuySheet("mobile_menu");
+                }}
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.38, duration: 0.35 }}
-                className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#F3DFC0] px-8 py-3 font-serif text-base font-medium text-[#120D09]"
+                className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#F5EBDD] px-8 py-3 font-serif text-base font-medium text-[#0B1026]"
               >
-                Pre-Order Now →
-              </motion.a>
+                Order now →
+              </motion.button>
             </nav>
           </motion.div>
         )}

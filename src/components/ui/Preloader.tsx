@@ -4,32 +4,48 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useSite } from "@/components/providers/SiteContext";
 
+const INTRO_STORAGE_KEY = "tsos_midnight_intro_seen_v1";
+
 export function Preloader() {
   const { reducedMotion, preloaderDone, setPreloaderDone } = useSite();
-  const [percent, setPercent] = useState(0);
+  const [clockText, setClockText] = useState("11:58");
   const [doorOpen, setDoorOpen] = useState(false);
 
+  const finishIntro = () => {
+    try {
+      window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+    } catch {
+      // ignore storage errors
+    }
+    setPreloaderDone(true);
+  };
+
   useEffect(() => {
-    if (reducedMotion) {
-      setPreloaderDone(true);
-      return;
+    try {
+      if (
+        reducedMotion ||
+        window.sessionStorage.getItem(INTRO_STORAGE_KEY) === "1"
+      ) {
+        setPreloaderDone(true);
+        return;
+      }
+    } catch {
+      // continue if sessionStorage is unavailable
     }
 
-    let frame = 0;
-    const totalFrames = 56;
-    const interval = setInterval(() => {
-      frame += 1;
-      const next = Math.min(100, Math.round((frame / totalFrames) * 100));
-      setPercent(next);
-      if (next >= 100) {
-        clearInterval(interval);
-        setTimeout(() => setDoorOpen(true), 220);
-        setTimeout(() => setPreloaderDone(true), 1150);
-      }
-    }, 24);
+    const t1 = setTimeout(() => setClockText("11:59"), 750);
+    const t2 = setTimeout(() => setClockText("12:00"), 1550);
+    const t3 = setTimeout(() => setDoorOpen(true), 2200);
+    const t4 = setTimeout(() => finishIntro(), 3300);
 
-    return () => clearInterval(interval);
-  }, [reducedMotion, setPreloaderDone]);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      clearTimeout(t4);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reducedMotion]);
 
   if (preloaderDone) return null;
 
@@ -37,86 +53,55 @@ export function Preloader() {
     <AnimatePresence>
       <motion.div
         role="status"
-        aria-label="Loading The Summer of Seventeen"
+        aria-label="Midnight bedroom intro: The Summer of Seventeen"
         initial={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.6 }}
-        className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#0A0603] text-[#FFF4D9]"
+        transition={{ duration: 0.55 }}
+        className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#0B1026] px-6 text-[#F5EBDD]"
       >
-        {/* Thin amber horizon line drawing across */}
+        {/* Warm golden light flooding as the door opens */}
         <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute top-1/2 left-0 right-0 h-[1px] origin-left bg-gradient-to-r from-transparent via-[#E8A33D]/60 to-transparent"
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={
+            doorOpen
+              ? { opacity: 0.95, scale: 16 }
+              : { opacity: 0.08, scale: 0.9 }
+          }
+          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute h-48 w-48 rounded-full bg-radial from-[#F5EBDD] via-[#F2B134] to-transparent blur-xl"
         />
 
-        {/* SVG Door Frame & Opening Door */}
-        <div className="relative flex flex-col items-center">
-          <div className="relative h-56 w-36 [perspective:900px]">
-            {/* Warm light flooding through as door opens */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={
-                doorOpen
-                  ? { opacity: 1, scale: 18 }
-                  : { opacity: 0.15, scale: 0.95 }
-              }
-              transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute inset-2 rounded-sm bg-radial from-[#FFF4D9] via-[#E8A33D] to-transparent blur-sm"
-            />
+        <div className="relative z-10 flex flex-col items-center text-center">
+          {/* Ticking Midnight Clock */}
+          <span className="font-display text-5xl tracking-[0.18em] text-[#F2B134] sm:text-6xl">
+            {clockText}
+          </span>
+          <span className="mt-1 font-sans text-[10px] uppercase tracking-[0.34em] text-[#F5EBDD]/55">
+            P.M. · Dark Bedroom
+          </span>
 
-            <svg
-              viewBox="0 0 120 190"
-              fill="none"
-              className="relative z-10 h-full w-full overflow-visible"
-            >
-              {/* Door Frame */}
-              <motion.path
-                d="M15 182 V12 H105 V182"
-                stroke="#E8A33D"
-                strokeWidth="2.5"
-                strokeLinecap="square"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 1.0, ease: "easeInOut" }}
-              />
-              {/* Inner Door Leaf */}
-              <motion.g
-                style={{ transformOrigin: "102px 96px" }}
-                animate={doorOpen ? { rotateY: -78 } : { rotateY: 0 }}
-                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <motion.rect
-                  x="18"
-                  y="15"
-                  width="84"
-                  height="167"
-                  fill="#1A1008"
-                  stroke="#A65A0A"
-                  strokeWidth="1.5"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.45, duration: 0.5 }}
-                />
-                <circle cx="28" cy="98" r="2.5" fill="#E8A33D" />
-              </motion.g>
-            </svg>
+          {/* Face-down phone silhouette */}
+          <div className="mt-6 flex items-center gap-3">
+            <div className="h-3.5 w-20 rounded-full border border-[#F2B134]/40 bg-[#121936] shadow-[0_0_18px_rgba(242,177,52,0.18)]" />
           </div>
 
-          {/* Serif percentage counter */}
-          <div className="mt-6 flex flex-col items-center gap-2">
-            <span className="font-display text-3xl tracking-[0.15em] text-[#E8A33D]">
-              {percent}%
-            </span>
-            <button
-              type="button"
-              onClick={() => setPreloaderDone(true)}
-              className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#FFF4D9]/45 transition-colors hover:text-[#E8A33D]"
-            >
-              Skip intro
-            </button>
-          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35, duration: 0.6 }}
+            className="mt-6 max-w-md font-serif text-xl italic text-[#F5EBDD] sm:text-2xl"
+          >
+            “I am turning sixteen tomorrow.”
+          </motion.p>
+
+          <button
+            type="button"
+            onClick={finishIntro}
+            className="mt-8 rounded-full border border-[rgba(240,210,160,0.3)] px-5 py-2 font-sans text-[10px] uppercase tracking-[0.25em] text-[#F0D2A0]/80 transition-colors hover:border-[#F2B134] hover:text-[#F2B134]"
+          >
+            Skip
+          </button>
         </div>
       </motion.div>
     </AnimatePresence>

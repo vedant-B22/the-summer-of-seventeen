@@ -13,7 +13,8 @@ const DustParticles = dynamic(
 );
 
 export function HeroDoor() {
-  const { reducedMotion, preloaderDone, theme, setCursorMode } = useSite();
+  const { reducedMotion, preloaderDone, theme, setCursorMode, openBuySheet } =
+    useSite();
   const [parallaxY, setParallaxY] = useState(0);
 
   // Gentle scroll parallax on the hero background
@@ -171,17 +172,16 @@ export function HeroDoor() {
             transition={{ duration: 0.7, delay: 0.38 }}
             className="mt-8 flex flex-wrap items-center gap-7"
           >
-            <a
-              href="https://www.amazon.in/dp/B0HKG3VVRN"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => openBuySheet("hero")}
               onMouseEnter={() => setCursorMode("pointer")}
               onMouseLeave={() => setCursorMode("default")}
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[#F3DFC0] px-7 py-3.5 font-serif text-base font-medium text-[#120D09] shadow-lg transition-all duration-300 hover:bg-[#F0D2A0] hover:shadow-[0_0_28px_rgba(232,162,74,0.45)]"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-[#F5EBDD] px-7 py-3.5 font-serif text-base font-medium text-[#0B1026] shadow-lg transition-all duration-300 hover:bg-[#F0D2A0] hover:shadow-[0_0_28px_rgba(242,177,52,0.45)]"
             >
-              <span>Pre-Order Now</span>
+              <span>Order now</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+            </button>
 
             <a
               href="#about-showcase"

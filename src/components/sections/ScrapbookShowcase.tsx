@@ -47,7 +47,7 @@ export function ScrapbookShowcase() {
 
           <div className="mt-7">
             <a
-              href="#story"
+              href="#blueprint"
               onMouseEnter={() => setCursorMode("pointer")}
               onMouseLeave={() => setCursorMode("default")}
               className="group inline-flex items-center gap-2 rounded-md border border-[rgba(240,210,160,0.35)] bg-[#1A130E]/75 px-5 py-2.5 font-serif text-sm tracking-wide text-[#F3DFC0] transition-all duration-300 hover:border-[#E8A24A] hover:shadow-[0_0_18px_rgba(232,162,74,0.22)]"

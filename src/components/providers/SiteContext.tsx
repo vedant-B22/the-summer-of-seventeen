@@ -9,6 +9,8 @@ import React, {
   useState,
 } from "react";
 
+import { recordStoreClick } from "@/lib/bookData";
+
 export type SiteTheme = "golden" | "3am";
 export type CursorMode = "default" | "pointer" | "drag" | "open";
 
@@ -25,6 +27,10 @@ interface SiteContextValue {
   reducedMotion: boolean;
   preloaderDone: boolean;
   setPreloaderDone: (done: boolean) => void;
+  buySheetOpen: boolean;
+  openBuySheet: (source?: string) => void;
+  closeBuySheet: () => void;
+  trackStoreClick: (storeId: string) => void;
 }
 
 const SiteContext = createContext<SiteContextValue | null>(null);
@@ -35,7 +41,23 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [cursorMode, setCursorMode] = useState<CursorMode>("default");
   const [reducedMotion, setReducedMotion] = useState(false);
   const [preloaderDone, setPreloaderDone] = useState(false);
+  const [buySheetOpen, setBuySheetOpen] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
+
+  const openBuySheet = useCallback((source?: string) => {
+    if (source) {
+      recordStoreClick(`sheet_open_${source}`);
+    }
+    setBuySheetOpen(true);
+  }, []);
+
+  const closeBuySheet = useCallback(() => {
+    setBuySheetOpen(false);
+  }, []);
+
+  const trackStoreClick = useCallback((storeId: string) => {
+    recordStoreClick(storeId);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -208,6 +230,10 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         reducedMotion,
         preloaderDone,
         setPreloaderDone,
+        buySheetOpen,
+        openBuySheet,
+        closeBuySheet,
+        trackStoreClick,
       }}
     >
       {children}

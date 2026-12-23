@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import {
   Pinyon_Script,
   Cormorant_Garamond,
-  EB_Garamond,
+  Crimson_Text,
   Homemade_Apple,
   Poppins,
 } from "next/font/google";
 import "./globals.css";
 import { SiteProvider } from "@/components/providers/SiteContext";
+import { BOOK_FACTS } from "@/lib/bookData";
 
 const pinyonScript = Pinyon_Script({
   weight: "400",
@@ -24,8 +25,8 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const ebGaramond = EB_Garamond({
-  weight: ["400", "500", "600"],
+const crimsonText = Crimson_Text({
+  weight: ["400", "600", "700"],
   style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-crimson",
@@ -46,30 +47,30 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const SITE_URL = "https://thesummerofseventeen.vercel.app";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: "The Summer of '17 — The Summer of Seventeen by Vedant Baviskar",
-  description:
-    "Some summers change everything. A heartfelt coming-of-age novel by Vedant Baviskar. Pre-order now in paperback on Amazon KDP (ISBN-13: 979-8144760607).",
+  metadataBase: new URL(BOOK_FACTS.siteUrl),
+  title: `${BOOK_FACTS.title} — A Novel by ${BOOK_FACTS.author}`,
+  description: `Some summers change everything. A coming-of-age / Young Adult novel by ${BOOK_FACTS.author}. Paperback, ${BOOK_FACTS.pages} pages, MRP ${BOOK_FACTS.mrp} (ISBN-13: ${BOOK_FACTS.isbn13}).`,
   keywords: [
     "The Summer of Seventeen",
     "The Summer of '17",
     "Vedant Baviskar",
     "coming-of-age novel",
-    "979-8144760607",
+    "Young Adult",
+    BOOK_FACTS.isbn13,
+    BOOK_FACTS.isbn10,
   ],
-  authors: [{ name: "Vedant Baviskar" }],
+  authors: [{ name: BOOK_FACTS.author }],
   openGraph: {
-    title: "The Summer of '17 — Vedant Baviskar",
+    title: `${BOOK_FACTS.title} — ${BOOK_FACTS.author}`,
     description:
       "Some summers change everything. A coming-of-age novel by Vedant Baviskar.",
     type: "book",
-    isbn: "979-8144760607",
+    isbn: BOOK_FACTS.isbn13,
+    url: BOOK_FACTS.siteUrl,
     images: [
       {
-        url: "/cover-front.jpg",
+        url: BOOK_FACTS.coverImageUrl,
         width: 1172,
         height: 1821,
         alt: "The Summer of Seventeen book cover — an open wooden door in a golden wheat field at sunset",
@@ -78,9 +79,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Summer of '17 — Vedant Baviskar",
+    title: `${BOOK_FACTS.title} — ${BOOK_FACTS.author}`,
     description: "Some summers change everything.",
-    images: ["/cover-front.jpg"],
+    images: [BOOK_FACTS.coverImageUrl],
   },
 };
 
@@ -88,32 +89,37 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Book",
-    name: "The Summer of Seventeen",
+    name: BOOK_FACTS.title,
     author: {
       "@type": "Person",
-      name: "Vedant Baviskar",
+      name: BOOK_FACTS.author,
     },
     bookFormat: "https://schema.org/Paperback",
-    isbn: "979-8144760607",
-    genre: "Coming-of-age fiction",
-    publisher: {
-      "@type": "Organization",
-      name: "Amazon KDP (Self-Published)",
+    inLanguage: "en",
+    numberOfPages: BOOK_FACTS.pages,
+    isbn: BOOK_FACTS.isbn13,
+    genre: BOOK_FACTS.genre,
+    url: BOOK_FACTS.siteUrl,
+    image: BOOK_FACTS.coverImageUrl,
+    offers: {
+      "@type": "Offer",
+      price: BOOK_FACTS.mrpNumber,
+      priceCurrency: BOOK_FACTS.currency,
+      availability: "https://schema.org/InStock",
+      url: "https://www.amazon.in/SUMMER-SEVENTEEN-VEDANT-BAVISKAR/dp/9334640227",
     },
-    url: "https://www.amazon.in/dp/B0HKG3VVRN",
-    image: "/cover-front.jpg",
     description:
-      "The Summer of '17 is a heartfelt journey through the highs and lows of teenage life — from loneliness to love, from pain to happiness, from losing yourself to finally finding who you really are.",
+      "The Summer of Seventeen is a coming-of-age / Young Adult novel by Vedant Baviskar.",
   };
 
   return (
     <html
       lang="en"
       data-theme="golden"
-      className={`${pinyonScript.variable} ${cormorant.variable} ${ebGaramond.variable} ${homemadeApple.variable} ${poppins.variable} h-full`}
+      className={`${pinyonScript.variable} ${cormorant.variable} ${crimsonText.variable} ${homemadeApple.variable} ${poppins.variable} h-full`}
       suppressHydrationWarning
     >
-      <body className="min-h-full antialiased selection:bg-[#E8A24A]/30 selection:text-[#F3DFC0]">
+      <body className="min-h-full antialiased selection:bg-[#F2B134]/30 selection:text-[#F5EBDD]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

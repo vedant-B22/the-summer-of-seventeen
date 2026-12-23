@@ -3,36 +3,20 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AtSign, Mail, User } from "lucide-react";
+import { BookmarkPlus, Globe, Mail } from "lucide-react";
 import { useSite } from "@/components/providers/SiteContext";
+import { BOOK_FACTS, GOODREADS_URL } from "@/lib/bookData";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function AboutAuthor() {
   const sectionRef = useRef<HTMLElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
   const underlineRef = useRef<HTMLSpanElement>(null);
-  const { reducedMotion } = useSite();
+  const { reducedMotion, trackStoreClick } = useSite();
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
     const ctx = gsap.context(() => {
-      if (portraitRef.current) {
-        gsap.fromTo(
-          portraitRef.current,
-          { y: 24 },
-          {
-            y: -24,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          }
-        );
-      }
       if (underlineRef.current) {
         gsap.fromTo(
           underlineRef.current,
@@ -57,73 +41,99 @@ export function AboutAuthor() {
       id="author"
       ref={sectionRef}
       aria-label="About the Author"
-      className="relative overflow-hidden py-28 px-6"
+      className="relative overflow-hidden py-24 px-6"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
-        {/* Parallax Portrait Placeholder */}
-        <div className="lg:col-span-5">
-          <div
-            ref={portraitRef}
-            className="relative mx-auto flex aspect-[4/5] max-w-sm flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-[#E8A33D]/45 bg-[var(--glass-bg)] p-8 text-center shadow-xl"
-          >
-            <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[#E8A33D]/40 bg-[#E8A33D]/10 text-[#E8A33D]">
-              <User className="h-9 w-9" />
-            </div>
-            <p className="mt-5 font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-primary)]">
-              TODO: Author Portrait
-            </p>
-            <p className="mt-2 font-serif text-sm text-[var(--text-secondary)]">
-              Add a portrait of Vedant Baviskar to{" "}
-              <code className="text-xs">/public/author.jpg</code> and render
-              with <code className="text-xs">next/image</code>.
-            </p>
-          </div>
+      <div className="mx-auto max-w-4xl">
+        <span className="font-sans text-xs font-medium uppercase tracking-[0.28em] text-[#F2B134]">
+          About the Author
+        </span>
+
+        <h2 className="relative mt-3 inline-block font-display text-4xl font-semibold tracking-wide text-[#F0D2A0] sm:text-5xl">
+          {BOOK_FACTS.author}
+          <span
+            ref={underlineRef}
+            aria-hidden="true"
+            className="mt-2 block h-[2px] w-full origin-left bg-gradient-to-r from-[#E4673B] via-[#F2B134] to-transparent"
+          />
+        </h2>
+
+        {/* Exact bio from "About the Author" (PDF page 108) */}
+        <div className="mt-6 space-y-4 font-serif text-lg leading-relaxed text-[#F5EBDD]/90 sm:text-xl">
+          <p>
+            Vedant Baviskar is the author of <em>The Summer of Seventeen</em>,
+            his debut novel.
+          </p>
+          <p>
+            He has been writing since he was five, long before he knew it was
+            something people did on purpose. He started because he wanted to
+            express himself and didn’t have anyone to tell, so he gave his
+            feelings to pen and paper instead. This book began when he was
+            fourteen, and it took until the summer in its title to finish it.
+          </p>
+          <p>
+            Vedant is the founder and CEO of Vesa Studios, a digital brand
+            agency in Pune, and a member of Google Developer Groups (GDG) on
+            Campus. He studies at the School of Mechatronics, Symbiosis Skills
+            and Professional University.
+          </p>
+          <p>
+            He believes most problems look smaller after a good conversation, a
+            long walk or a decent pizza.
+          </p>
+          <p className="italic text-[#F0D2A0]">
+            Veer, the narrator of this book, is fictional. The two are very much
+            different people, and Vedant would like that on record. (Veer
+            overthinks. Vedant is merely thoughtful.)
+          </p>
         </div>
 
-        {/* Bio & Socials */}
-        <div className="lg:col-span-7">
-          <span className="font-sans text-xs font-medium uppercase tracking-[0.28em] text-[#E8A33D]">
-            About the Author
-          </span>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={BOOK_FACTS.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[rgba(240,210,160,0.28)] px-4 py-2 font-sans text-[11px] tracking-[0.12em] text-[#F5EBDD] transition-colors hover:border-[#F2B134] hover:text-[#F2B134]"
+          >
+            <Globe className="h-3.5 w-3.5 text-[#F2B134]" />
+            {BOOK_FACTS.websiteLabel}
+          </a>
 
-          <h2 className="relative mt-3 inline-block font-display text-4xl font-semibold tracking-wide text-[var(--text-primary)] sm:text-5xl">
-            Vedant Baviskar
-            <span
-              ref={underlineRef}
-              aria-hidden="true"
-              className="mt-2 block h-[2px] w-full origin-left bg-gradient-to-r from-[#A65A0A] via-[#E8A33D] to-transparent"
-            />
-          </h2>
+          <a
+            href={BOOK_FACTS.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[rgba(240,210,160,0.28)] px-4 py-2 font-sans text-[11px] tracking-[0.12em] text-[#F5EBDD] transition-colors hover:border-[#F2B134] hover:text-[#F2B134]"
+          >
+            Instagram · {BOOK_FACTS.instagramHandle}
+          </a>
 
-          <p className="mt-6 font-serif text-xl leading-relaxed text-[var(--text-primary)]">
-            TODO: Replace with Vedant Baviskar&apos;s short author bio — where
-            you&apos;re from, what inspired <em>The Summer of Seventeen</em>,
-            and what you do when you&apos;re not writing.
-          </p>
+          <a
+            href={BOOK_FACTS.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[rgba(240,210,160,0.28)] px-4 py-2 font-sans text-[11px] tracking-[0.12em] text-[#F5EBDD] transition-colors hover:border-[#F2B134] hover:text-[#F2B134]"
+          >
+            LinkedIn
+          </a>
 
-          <p className="mt-4 font-serif text-base leading-relaxed text-[var(--text-secondary)]">
-            TODO: Optional second paragraph about your writing process, late
-            nights, or a note to readers who picked up the book.
-          </p>
+          <a
+            href={`mailto:${BOOK_FACTS.email}`}
+            className="inline-flex items-center gap-2 rounded-full border border-[rgba(240,210,160,0.28)] px-4 py-2 font-sans text-[11px] tracking-[0.12em] text-[#F5EBDD] transition-colors hover:border-[#F2B134] hover:text-[#F2B134]"
+          >
+            <Mail className="h-3.5 w-3.5 text-[#F2B134]" />
+            {BOOK_FACTS.email}
+          </a>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="#author"
-              aria-label="Instagram (TODO handle)"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] px-4 py-2 font-sans text-[11px] uppercase tracking-[0.18em] text-[var(--text-secondary)] transition-colors hover:border-[#E8A33D] hover:text-[var(--text-primary)]"
-            >
-              <AtSign className="h-3.5 w-3.5 text-[#E8A33D]" />
-              TODO: @instagram
-            </a>
-            <a
-              href="#author"
-              aria-label="Author Email (TODO email)"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] px-4 py-2 font-sans text-[11px] uppercase tracking-[0.18em] text-[var(--text-secondary)] transition-colors hover:border-[#E8A33D] hover:text-[var(--text-primary)]"
-            >
-              <Mail className="h-3.5 w-3.5 text-[#E8A33D]" />
-              TODO: author@email.com
-            </a>
-          </div>
+          <a
+            href={GOODREADS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackStoreClick("goodreads")}
+            className="inline-flex items-center gap-2 rounded-full border border-[rgba(240,210,160,0.28)] px-4 py-2 font-sans text-[11px] tracking-[0.12em] text-[#F5EBDD] transition-colors hover:border-[#F2B134] hover:text-[#F2B134]"
+          >
+            <BookmarkPlus className="h-3.5 w-3.5 text-[#F2B134]" />
+            Goodreads
+          </a>
         </div>
       </div>
     </section>

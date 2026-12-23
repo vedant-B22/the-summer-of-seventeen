@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useSite } from "@/components/providers/SiteContext";
+import { BOOK_FACTS } from "@/lib/bookData";
 
 const Book3DCanvas = dynamic(
   () => import("@/components/three/Book3DCanvas"),
@@ -23,7 +24,7 @@ export function Paperback3D() {
   const sectionRef = useRef<HTMLElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
   const scrollProgressRef = useRef(0);
-  const { reducedMotion } = useSite();
+  const { reducedMotion, openBuySheet } = useSite();
   const [useFallback, setUseFallback] = useState(false);
 
   useEffect(() => {
@@ -107,13 +108,13 @@ export function Paperback3D() {
             spine, and back — printed via Amazon KDP.
           </p>
 
-          <dl className="mt-8 grid grid-cols-2 gap-4 border-y border-[var(--border-subtle)] py-6 font-sans text-xs">
+          <dl className="mt-8 grid grid-cols-2 gap-4 border-y border-[var(--border-subtle)] py-6 font-sans text-xs sm:grid-cols-3">
             <div>
               <dt className="uppercase tracking-[0.18em] text-[var(--text-muted)]">
                 Format
               </dt>
               <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">
-                Paperback (KDP)
+                {BOOK_FACTS.format} · {BOOK_FACTS.pages} Pages
               </dd>
             </div>
             <div>
@@ -121,19 +122,25 @@ export function Paperback3D() {
                 ISBN-13
               </dt>
               <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">
-                979-8144760607
+                {BOOK_FACTS.isbn13}
+              </dd>
+            </div>
+            <div>
+              <dt className="uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                Price
+              </dt>
+              <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">
+                MRP {BOOK_FACTS.mrp}
               </dd>
             </div>
           </dl>
 
           <div className="mt-8">
             <MagneticButton
-              href="https://www.amazon.in/dp/B0HKG3VVRN"
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={() => openBuySheet("paperback")}
               variant="primary"
             >
-              Order Paperback on Amazon
+              Order now
               <ArrowUpRight className="h-4 w-4" />
             </MagneticButton>
           </div>
