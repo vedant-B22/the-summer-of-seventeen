@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useSite } from "@/components/providers/SiteContext";
 
 export function StoryCamp() {
@@ -75,55 +76,38 @@ export function StoryCamp() {
       id="camp"
       ref={sectionRef}
       aria-label="Chapter II — The 1st Strange Summer"
-      className="relative flex min-h-[85svh] flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#0B1026] via-[#1F3D36] to-[#120D09] px-6 py-24 text-[#F5EBDD]"
+      className="relative flex min-h-[88svh] flex-col items-center justify-start overflow-hidden bg-[#0D1E1A] px-6 pt-24 pb-16 text-[#F5EBDD]"
     >
-      {/* Layered Pine Silhouettes & River Mist */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 320"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-56 w-full text-[#0D1E1A]"
-        fill="currentColor"
-      >
-        <path d="M0,320 L0,180 L45,110 L90,180 L130,95 L175,180 L220,130 L265,200 L340,220 L420,210 L520,240 L640,235 L760,240 L880,220 L980,230 L1080,190 L1140,120 L1195,190 L1250,90 L1310,180 L1365,115 L1440,195 L1440,320 Z" />
-      </svg>
+      {/* Illustrated Camp Bonfire Background */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <Image
+          src="/assets/camp-bonfire.jpg"
+          alt="Friends gathered around a campfire in the pines beside a misty river under the stars"
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-70"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1026] via-[#0D1E1A]/45 to-[#120D09]" />
+      </div>
 
-      {/* Bonfire Glow + Friend Silhouettes */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-radial from-[#F2B134]/65 via-[#E4673B]/35 to-transparent blur-2xl"
-      />
-
+      {/* Rising Bonfire Embers */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full"
+        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
       />
 
-      <div className="relative z-10 mx-auto max-w-3xl text-center">
+      <div className="relative z-20 mx-auto max-w-3xl text-center">
         <span className="font-sans text-xs font-medium uppercase tracking-[0.3em] text-[#F2B134]">
           II · The 1st Strange Summer
         </span>
         <h2 className="mt-4 font-display text-4xl font-semibold tracking-wide text-[#F5EBDD] sm:text-6xl">
           Camp in the Pines
         </h2>
-        <p className="mt-5 font-serif text-xl leading-relaxed text-[#F5EBDD]/88 sm:text-2xl">
+        <p className="mt-5 font-serif text-xl leading-relaxed text-[#F5EBDD]/92 drop-shadow-md sm:text-2xl">
           Layered mist over the river, sparks rising into the dark, and three
           friends who refuse to leave Veer alone.
         </p>
-
-        {/* Silhouettes around the fire */}
-        <div
-          aria-hidden="true"
-          className="mt-12 flex items-end justify-center gap-6 opacity-80"
-        >
-          {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="flex flex-col items-center">
-              <span className="h-6 w-6 rounded-full bg-[#090F0E]" />
-              <span className="mt-1 h-10 w-9 rounded-t-2xl bg-[#090F0E]" />
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
