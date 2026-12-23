@@ -53,18 +53,21 @@ export function Paperback3D() {
   const [useFallback, setUseFallback] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion || window.innerWidth < 768) {
-      setUseFallback(true);
-      return;
-    }
-    try {
-      const testCanvas = document.createElement("canvas");
-      const gl =
-        testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
-      if (!gl) setUseFallback(true);
-    } catch {
-      setUseFallback(true);
-    }
+    const id = requestAnimationFrame(() => {
+      if (reducedMotion || window.innerWidth < 768) {
+        setUseFallback(true);
+        return;
+      }
+      try {
+        const testCanvas = document.createElement("canvas");
+        const gl =
+          testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
+        if (!gl) setUseFallback(true);
+      } catch {
+        setUseFallback(true);
+      }
+    });
+    return () => cancelAnimationFrame(id);
   }, [reducedMotion]);
 
   useEffect(() => {
@@ -109,6 +112,22 @@ export function Paperback3D() {
       aria-label="The 3D Paperback"
       className="relative overflow-hidden py-28 px-6"
     >
+      {/* Large Pull Quote Above Buy Section */}
+      <div className="mx-auto mb-20 max-w-4xl text-center">
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-6 h-px w-16 bg-[#E8A33D]/50"
+        />
+        <blockquote className="font-display text-3xl italic leading-snug tracking-wide text-[#F0D2A0] sm:text-4xl lg:text-5xl">
+          “Maybe love wasn&apos;t always the person who made you feel like you
+          were living in a film.”
+        </blockquote>
+        <div
+          aria-hidden="true"
+          className="mx-auto mt-6 h-px w-16 bg-[#E8A33D]/50"
+        />
+      </div>
+
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
         {/* 3D Book Stage */}
         <div

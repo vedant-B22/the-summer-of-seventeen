@@ -13,15 +13,15 @@ function BookMesh({
   scrollProgressRef: React.MutableRefObject<number>;
 }) {
   const groupRef = useRef<THREE.Group>(null);
-  const [frontTex, spineTex, backTex] = useTexture([
-    "/cover-front.jpg",
-    "/cover-spine.jpg",
-    "/cover-back.jpg",
-  ]);
-
-  frontTex.colorSpace = THREE.SRGBColorSpace;
-  spineTex.colorSpace = THREE.SRGBColorSpace;
-  backTex.colorSpace = THREE.SRGBColorSpace;
+  const [frontTex, spineTex, backTex] = useTexture(
+    ["/cover-front.jpg", "/cover-spine.jpg", "/cover-back.jpg"],
+    (textures) => {
+      textures.forEach((tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
+      });
+    }
+  );
 
   useFrame((_, delta) => {
     if (!groupRef.current) return;

@@ -7,6 +7,7 @@ import React, {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 import { recordStoreClick } from "@/lib/bookData";
@@ -35,12 +36,26 @@ interface SiteContextValue {
 
 const SiteContext = createContext<SiteContextValue | null>(null);
 
+const subscribeReducedMotion = (cb: () => void) => {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const getReducedMotionSnapshot = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const getReducedMotionServerSnapshot = () => false;
+
 export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<SiteTheme>("golden");
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [cursorMode, setCursorMode] = useState<CursorMode>("default");
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [preloaderDone, setPreloaderDone] = useState(false);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
+  const [preloaderDoneState, setPreloaderDone] = useState(false);
+  const preloaderDone = preloaderDoneState || reducedMotion;
   const [buySheetOpen, setBuySheetOpen] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
 
@@ -57,17 +72,6 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 
   const trackStoreClick = useCallback((storeId: string) => {
     recordStoreClick(storeId);
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    if (mq.matches) {
-      setPreloaderDone(true);
-    }
-    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
   }, []);
 
   useEffect(() => {

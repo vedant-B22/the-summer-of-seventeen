@@ -29,15 +29,12 @@ const CHAT_MESSAGES = [
 
 export function StoryChat() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [visibleCount, setVisibleCount] = useState(0);
+  const [visibleCountState, setVisibleCount] = useState(0);
   const { reducedMotion } = useSite();
+  const visibleCount = reducedMotion ? CHAT_MESSAGES.length : visibleCountState;
 
   useEffect(() => {
-    if (reducedMotion) {
-      setVisibleCount(CHAT_MESSAGES.length);
-      return;
-    }
-    if (!sectionRef.current) return;
+    if (reducedMotion || !sectionRef.current) return;
 
     const obs = new IntersectionObserver(
       ([entry]) => {

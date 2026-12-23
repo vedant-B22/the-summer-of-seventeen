@@ -17,7 +17,7 @@ export function CustomCursor() {
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
     if (!isFinePointer) return;
 
-    setEnabled(true);
+    const initId = requestAnimationFrame(() => setEnabled(true));
     document.body.classList.add("custom-cursor-active");
 
     let rafId = 0;
@@ -50,6 +50,7 @@ export function CustomCursor() {
       document.body.classList.remove("custom-cursor-active");
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseleave", onLeave);
+      cancelAnimationFrame(initId);
       cancelAnimationFrame(rafId);
     };
   }, [reducedMotion, visible]);

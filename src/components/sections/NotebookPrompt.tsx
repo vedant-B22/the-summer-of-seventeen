@@ -14,12 +14,15 @@ export function NotebookPrompt() {
   const { reducedMotion } = useSite();
 
   useEffect(() => {
-    try {
-      const existing = window.localStorage.getItem(NOTEBOOK_STORAGE_KEY);
-      if (existing) setAnswer(existing);
-    } catch {
-      // ignore storage errors
-    }
+    const id = requestAnimationFrame(() => {
+      try {
+        const existing = window.localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+        if (existing) setAnswer(existing);
+      } catch {
+        // ignore storage errors
+      }
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const handleSave = (e: React.FormEvent) => {
