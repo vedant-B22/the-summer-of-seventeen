@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { RotateCw } from "lucide-react";
 import { useSite } from "@/components/providers/SiteContext";
@@ -11,17 +12,7 @@ interface CharacterCardData {
   name: string;
   description: string;
   quote: string;
-  silhouette:
-    | "veer"
-    | "dog"
-    | "dad"
-    | "mom"
-    | "therapist"
-    | "aneesa"
-    | "steve"
-    | "friends"
-    | "vidya";
-  accent: string;
+  images: string[];
 }
 
 const CHARACTERS: CharacterCardData[] = [
@@ -31,8 +22,7 @@ const CHARACTERS: CharacterCardData[] = [
     name: "Veer",
     description: "Almost sixteen. More questions than friends.",
     quote: "Who wrote the rules?",
-    silhouette: "veer",
-    accent: "#F2B134",
+    images: ["/assets/cast/veer.jpg"],
   },
   {
     id: "max",
@@ -40,8 +30,7 @@ const CHARACTERS: CharacterCardData[] = [
     name: "Max",
     description: "His dog, and his alarm clock.",
     quote: "Bedsheets are not safe.",
-    silhouette: "dog",
-    accent: "#E4673B",
+    images: ["/assets/cast/max.jpg"],
   },
   {
     id: "dad",
@@ -49,8 +38,7 @@ const CHARACTERS: CharacterCardData[] = [
     name: "Dad",
     description: "Far away, but always calls at midnight.",
     quote: "Wait for it.",
-    silhouette: "dad",
-    accent: "#F2B134",
+    images: ["/assets/cast/dad.jpg"],
   },
   {
     id: "mom",
@@ -58,8 +46,7 @@ const CHARACTERS: CharacterCardData[] = [
     name: "Mom",
     description: "Makes the cake, the pancakes and the decisions.",
     quote: "You're going to camp.",
-    silhouette: "mom",
-    accent: "#F0D2A0",
+    images: ["/assets/cast/mom.jpg"],
   },
   {
     id: "dr-lavanya",
@@ -67,8 +54,7 @@ const CHARACTERS: CharacterCardData[] = [
     name: "Dr. Lavanya",
     description: "The therapist who asks better questions.",
     quote: "Who told you happiness has a timetable?",
-    silhouette: "therapist",
-    accent: "#BFD9E8",
+    images: ["/assets/cast/dr-lavanya.jpg"],
   },
   {
     id: "aneesa",
@@ -76,8 +62,7 @@ const CHARACTERS: CharacterCardData[] = [
     name: "Aneesa",
     description: "The neighbour with an opinion on everything.",
     quote: "Open the door.",
-    silhouette: "aneesa",
-    accent: "#BFD9E8",
+    images: ["/assets/cast/aneesa.jpg"],
   },
   {
     id: "steve",
@@ -85,8 +70,7 @@ const CHARACTERS: CharacterCardData[] = [
     name: "Steve",
     description: "Loud, and impossible to refuse.",
     quote: "BROOOOO.",
-    silhouette: "steve",
-    accent: "#E4673B",
+    images: ["/assets/cast/steve.jpg"],
   },
   {
     id: "noah-jimmy",
@@ -94,8 +78,7 @@ const CHARACTERS: CharacterCardData[] = [
     name: "Noah and Jimmy",
     description: "One argues, one quietly notices.",
     quote: "Camp comes with company.",
-    silhouette: "friends",
-    accent: "#F2B134",
+    images: ["/assets/cast/noah.jpg", "/assets/cast/jimmy.jpg"],
   },
   {
     id: "vidya",
@@ -103,56 +86,9 @@ const CHARACTERS: CharacterCardData[] = [
     name: "Vidya",
     description: "A late entry on an ordinary Thursday.",
     quote: "Do you have an extra pen?",
-    silhouette: "vidya",
-    accent: "#F0D2A0",
+    images: ["/assets/cast/vidya.jpg"],
   },
 ];
-
-function CharacterSilhouette({
-  type,
-  accent,
-}: {
-  type: CharacterCardData["silhouette"];
-  accent: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 120 140"
-      className="h-28 w-24 opacity-90"
-      fill="none"
-      aria-hidden="true"
-    >
-      {type === "dog" ? (
-        <g fill={accent} fillOpacity="0.22" stroke={accent} strokeWidth="1.4">
-          <ellipse cx="60" cy="86" rx="28" ry="18" />
-          <circle cx="84" cy="58" r="13" />
-          <path d="M78 46 L72 34 L82 44 Z" />
-          <path d="M32 82 Q18 68 24 58" strokeLinecap="round" />
-          <line x1="42" y1="100" x2="42" y2="126" />
-          <line x1="78" y1="100" x2="78" y2="126" />
-        </g>
-      ) : type === "friends" ? (
-        <g fill={accent} fillOpacity="0.2" stroke={accent} strokeWidth="1.3">
-          <circle cx="40" cy="46" r="13" />
-          <path d="M18 124 C18 86, 62 86, 62 124 Z" />
-          <circle cx="80" cy="46" r="13" />
-          <path d="M58 124 C58 86, 102 86, 102 124 Z" />
-        </g>
-      ) : type === "vidya" ? (
-        <g fill={accent} fillOpacity="0.22" stroke={accent} strokeWidth="1.4">
-          <circle cx="60" cy="42" r="15" />
-          <path d="M32 128 C34 82, 86 82, 88 128 Z" />
-          <line x1="86" y1="36" x2="102" y2="20" strokeLinecap="round" />
-        </g>
-      ) : (
-        <g fill={accent} fillOpacity="0.22" stroke={accent} strokeWidth="1.4">
-          <circle cx="60" cy="40" r="16" />
-          <path d="M30 128 C30 82, 90 82, 90 128 Z" />
-        </g>
-      )}
-    </svg>
-  );
-}
 
 function CharacterCard({ card }: { card: CharacterCardData }) {
   const [flipped, setFlipped] = useState(false);
@@ -164,7 +100,7 @@ function CharacterCard({ card }: { card: CharacterCardData }) {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -py * 12, ry: px * 12 });
+    setTilt({ rx: -py * 10, ry: px * 10 });
   };
 
   return (
@@ -188,29 +124,59 @@ function CharacterCard({ card }: { card: CharacterCardData }) {
             : `rotateX(${tilt.rx}deg) rotateY(${tilt.ry + (flipped ? 180 : 0)}deg)`,
           transformStyle: "preserve-3d",
         }}
-        className="relative h-[400px] w-[280px] sm:w-[300px] rounded-2xl text-left transition-transform duration-500 ease-out"
+        className="relative h-[430px] w-[285px] sm:w-[305px] rounded-2xl text-left transition-transform duration-500 ease-out"
       >
         {/* Front Face */}
         <div
           style={{ backfaceVisibility: "hidden" }}
-          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] p-6 backdrop-blur-xl shadow-xl"
+          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[#1A130E] p-4 shadow-xl"
         >
-          <div className="flex items-center justify-between">
-            <span className="font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-[#F2B134]">
+          {/* Portrait Frame */}
+          <div className="relative h-[255px] w-full overflow-hidden rounded-xl bg-[#F5EBDD]">
+            {card.images.length === 1 ? (
+              <Image
+                src={card.images[0]}
+                alt={`${card.name} character illustration`}
+                fill
+                sizes="300px"
+                className="object-cover object-top"
+              />
+            ) : (
+              <div className="grid h-full w-full grid-cols-2 gap-0.5 bg-[#120D09]">
+                <div className="relative h-full w-full overflow-hidden bg-[#F5EBDD]">
+                  <Image
+                    src={card.images[0]}
+                    alt="Noah character illustration"
+                    fill
+                    sizes="150px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="relative h-full w-full overflow-hidden bg-[#F5EBDD]">
+                  <Image
+                    src={card.images[1]}
+                    alt="Jimmy character illustration"
+                    fill
+                    sizes="150px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
+            )}
+
+            <span className="absolute top-2.5 left-2.5 rounded-full bg-[#120D09]/80 px-2.5 py-1 font-sans text-[9px] font-medium uppercase tracking-[0.2em] text-[#F2B134] backdrop-blur-xs">
               {card.role}
             </span>
-            <RotateCw className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+            <span className="absolute top-2.5 right-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#120D09]/70 text-[#F5EBDD]">
+              <RotateCw className="h-3 w-3" />
+            </span>
           </div>
 
-          <div className="my-3 flex items-center justify-center">
-            <CharacterSilhouette type={card.silhouette} accent={card.accent} />
-          </div>
-
-          <div>
+          <div className="px-1 pt-3 pb-1">
             <h3 className="font-display text-2xl font-semibold text-[#F0D2A0]">
               {card.name}
             </h3>
-            <p className="mt-2 font-serif text-base leading-relaxed text-[#F5EBDD]/85">
+            <p className="mt-1.5 font-serif text-[15px] leading-snug text-[#F5EBDD]/85">
               {card.description}
             </p>
           </div>
