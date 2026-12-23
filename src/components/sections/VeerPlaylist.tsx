@@ -16,14 +16,6 @@ const PLAYLIST_TRACKS = [
     embedUrl:
       "https://open.spotify.com/embed/track/6TGd66r0nlPaYm3KIoI7ET?utm_source=generator&theme=0",
   },
-  {
-    id: "lamour",
-    order: "02",
-    title: "L’AMOUR DE MA VIE",
-    artist: "Billie Eilish",
-    embedUrl:
-      "https://open.spotify.com/embed/track/6fPan2saHdFaIHuTSatORv?utm_source=generator&theme=0",
-  },
 ];
 
 export function VeerPlaylist() {
@@ -112,7 +104,7 @@ export function VeerPlaylist() {
             ))}
           </div>
 
-          {/* Track Queue Switcher (THE GREATEST -> L'AMOUR DE MA VIE) */}
+          {/* Track Queue */}
           <div className="mt-6 flex flex-col gap-2.5">
             {PLAYLIST_TRACKS.map((track, idx) => {
               const active = idx === activeTrackIdx;
