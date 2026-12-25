@@ -64,7 +64,7 @@ export function Navbar() {
       >
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8"
+          className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-10"
         >
           {/* Left: Site logo + script title with hand-drawn underline */}
           <a
@@ -72,25 +72,25 @@ export function Navbar() {
             onClick={() => setActiveHref("#hero")}
             onMouseEnter={() => setCursorMode("pointer")}
             onMouseLeave={() => setCursorMode("default")}
-            className="group relative flex shrink-0 items-center gap-3 whitespace-nowrap"
+            className="group relative flex shrink-0 items-center gap-3.5 whitespace-nowrap"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.png"
               alt="The Summer of Seventeen by Vedant Baviskar — coming of age novel"
-              width={36}
-              height={36}
-              className="h-9 w-9 shrink-0 rounded-md object-contain"
+              width={48}
+              height={48}
+              className="h-11 w-11 shrink-0 rounded-md object-contain sm:h-12 sm:w-12"
             />
             <span className="flex flex-col items-start">
-              <span className="font-script text-2xl sm:text-[1.75rem] leading-none text-[#F0D2A0] transition-colors group-hover:text-[#F3DFC0]">
+              <span className="font-script text-[1.7rem] sm:text-[2.15rem] leading-none text-[#F0D2A0] transition-colors group-hover:text-[#F3DFC0]">
                 The Summer of Seventeen
               </span>
               <svg
                 viewBox="0 0 210 10"
                 fill="none"
                 aria-hidden="true"
-                className="mt-0.5 h-2 w-44 text-[#E8A24A]/80"
+                className="mt-0.5 h-2.5 w-48 sm:w-56 text-[#E8A24A]/80"
               >
                 <path
                   d="M2 7 C62 2, 148 2, 208 6"
@@ -103,7 +103,7 @@ export function Navbar() {
           </a>
 
           {/* Center: Navigation Links */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-8">
             {NAV_LINKS.map((link) => {
               const isActive = activeHref === link.href;
               return (
@@ -113,7 +113,7 @@ export function Navbar() {
                   onClick={() => setActiveHref(link.href)}
                   onMouseEnter={() => setCursorMode("pointer")}
                   onMouseLeave={() => setCursorMode("default")}
-                  className={`relative whitespace-nowrap font-serif text-[15px] tracking-wide transition-colors ${
+                  className={`relative whitespace-nowrap font-serif text-[16.5px] tracking-wide transition-colors ${
                     isActive
                       ? "text-[#F0D2A0]"
                       : "text-[#F3DFC0]/80 hover:text-[#F0D2A0]"
@@ -132,7 +132,7 @@ export function Navbar() {
           </div>
 
           {/* Right: Pre-Order CTA + subtle theme/sound controls */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handleThemeClick}
@@ -144,12 +144,12 @@ export function Navbar() {
               title={
                 theme === "golden" ? "Switch to 3 A.M. Mode" : "Golden Hour Mode"
               }
-              className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(240,210,160,0.25)] text-[#F0D2A0] transition-colors hover:border-[#E8A24A]"
+              className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(240,210,160,0.25)] text-[#F0D2A0] transition-colors hover:border-[#E8A24A]"
             >
               {theme === "golden" ? (
-                <Sun className="h-3.5 w-3.5" />
+                <Sun className="h-4 w-4" />
               ) : (
-                <Moon className="h-3.5 w-3.5 text-[#BFD9E8]" />
+                <Moon className="h-4 w-4 text-[#BFD9E8]" />
               )}
             </button>
 
@@ -161,12 +161,12 @@ export function Navbar() {
               aria-label={soundEnabled ? "Mute ambient sound" : "Enable sound"}
               aria-pressed={soundEnabled}
               title={soundEnabled ? "Sound On" : "Sound Muted"}
-              className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(240,210,160,0.25)] text-[#F0D2A0] transition-colors hover:border-[#E8A24A]"
+              className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(240,210,160,0.25)] text-[#F0D2A0] transition-colors hover:border-[#E8A24A]"
             >
               {soundEnabled ? (
-                <Volume2 className="h-3.5 w-3.5" />
+                <Volume2 className="h-4 w-4" />
               ) : (
-                <VolumeX className="h-3.5 w-3.5 opacity-60" />
+                <VolumeX className="h-4 w-4 opacity-60" />
               )}
             </button>
 
@@ -175,10 +175,10 @@ export function Navbar() {
               onClick={() => openBuySheet("navbar")}
               onMouseEnter={() => setCursorMode("pointer")}
               onMouseLeave={() => setCursorMode("default")}
-              className="group hidden sm:inline-flex items-center gap-2 rounded-full border border-[rgba(240,210,160,0.42)] bg-[#1A130E]/60 px-5 py-2 font-serif text-sm tracking-wide text-[#F3DFC0] transition-all duration-300 hover:border-[#F2B134] hover:shadow-[0_0_20px_rgba(242,177,52,0.3)]"
+              className="group hidden sm:inline-flex items-center gap-2 rounded-full border border-[rgba(240,210,160,0.42)] bg-[#1A130E]/60 px-6 py-2.5 font-serif text-[15px] tracking-wide text-[#F3DFC0] transition-all duration-300 hover:border-[#F2B134] hover:shadow-[0_0_20px_rgba(242,177,52,0.3)]"
             >
               <span>Order now</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#F2B134] transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 text-[#F2B134] transition-transform duration-300 group-hover:translate-x-1" />
             </button>
 
             {/* Mobile Hamburger */}
@@ -187,12 +187,12 @@ export function Navbar() {
               onClick={() => setMenuOpen((o) => !o)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(240,210,160,0.3)] text-[#F3DFC0] lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(240,210,160,0.3)] text-[#F3DFC0] lg:hidden"
             >
               {menuOpen ? (
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               ) : (
-                <Menu className="h-4 w-4" />
+                <Menu className="h-5 w-5" />
               )}
             </button>
           </div>
