@@ -51,7 +51,7 @@ export function HeroDoor() {
       >
         <Image
           src="/assets/hero-door-sunset.jpg"
-          alt="Golden-hour wheat field under a dramatic sunset sky with an open wooden door streaming sun rays"
+          alt="The Summer of Seventeen by Vedant Baviskar — golden-hour wheat field under a dramatic sunset sky with an open wooden door streaming sun rays"
           fill
           priority
           sizes="100vw"

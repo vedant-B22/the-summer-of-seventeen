@@ -19,6 +19,9 @@ export const BOOK_FACTS = {
   linkedinLabel: "linkedin.com/in/vedant-baviskar",
   siteUrl: "https://the-summer-of-seventeen.vercel.app",
   coverImageUrl: "https://the-summer-of-seventeen.vercel.app/cover-front.jpg",
+  ogImageUrl: "https://the-summer-of-seventeen.vercel.app/og-logo.jpg",
+  kindleAsin: "B0HKG3VVRN",
+  kindleUrl: "https://www.amazon.in/dp/B0HKG3VVRN",
 } as const;
 
 export interface StoreLink {

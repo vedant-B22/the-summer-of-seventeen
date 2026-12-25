@@ -70,7 +70,7 @@ export function AboutAuthor() {
           >
             <Image
               src="/assets/author-silhouette.jpg"
-              alt="Vedant Baviskar — Author of The Summer of Seventeen"
+              alt="Vedant Baviskar — Indian author of The Summer of Seventeen, a coming-of-age young adult novel"
               fill
               sizes="(max-width: 1024px) 360px, 384px"
               className="object-cover object-top"

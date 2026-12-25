@@ -66,30 +66,40 @@ export function Navbar() {
           aria-label="Primary navigation"
           className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8"
         >
-          {/* Left: Script logo with hand-drawn underline */}
+          {/* Left: Site logo + script title with hand-drawn underline */}
           <a
             href="#hero"
             onClick={() => setActiveHref("#hero")}
             onMouseEnter={() => setCursorMode("pointer")}
             onMouseLeave={() => setCursorMode("default")}
-            className="group relative flex shrink-0 flex-col items-start whitespace-nowrap"
+            className="group relative flex shrink-0 items-center gap-3 whitespace-nowrap"
           >
-            <span className="font-script text-2xl sm:text-[1.75rem] leading-none text-[#F0D2A0] transition-colors group-hover:text-[#F3DFC0]">
-              The Summer of Seventeen
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt="The Summer of Seventeen by Vedant Baviskar — coming of age novel"
+              width={36}
+              height={36}
+              className="h-9 w-9 shrink-0 rounded-md object-contain"
+            />
+            <span className="flex flex-col items-start">
+              <span className="font-script text-2xl sm:text-[1.75rem] leading-none text-[#F0D2A0] transition-colors group-hover:text-[#F3DFC0]">
+                The Summer of Seventeen
+              </span>
+              <svg
+                viewBox="0 0 210 10"
+                fill="none"
+                aria-hidden="true"
+                className="mt-0.5 h-2 w-44 text-[#E8A24A]/80"
+              >
+                <path
+                  d="M2 7 C62 2, 148 2, 208 6"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                />
+              </svg>
             </span>
-            <svg
-              viewBox="0 0 210 10"
-              fill="none"
-              aria-hidden="true"
-              className="mt-0.5 h-2 w-44 text-[#E8A24A]/80"
-            >
-              <path
-                d="M2 7 C62 2, 148 2, 208 6"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-            </svg>
           </a>
 
           {/* Center: Navigation Links */}

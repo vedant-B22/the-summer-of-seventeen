@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BOOK_FACTS } from "@/lib/bookData";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,9 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://thesummerofseventeen.vercel.app/sitemap.svg".replace(
-      "sitemap.svg",
-      "sitemap.xml"
-    ),
+    sitemap: `${BOOK_FACTS.siteUrl}/sitemap.xml`,
   };
 }
